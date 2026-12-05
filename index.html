@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#252b36"><title>Lawrence & Lucy | Wedding Fundraiser</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="brand">♡ &nbsp; LAWRENCE &amp; LUCY</div>
+  <p class="eyebrow">18 DECEMBER 2026 · CITY OF LIGHT CHAPEL</p>
+  <h1>Our Wedding Journey</h1>
+  <p class="intro">Thank you for standing with us as we prepare for our special day.</p>
+</header>
+<main class="wrap">
+  <section class="panel progress-panel">
+    <p class="label">TOTAL CONTRIBUTIONS RECEIVED</p>
+    <div class="big-number" id="redeemed">KSh 86,000</div>
+    <div class="sub" id="target-label">Out of KSh 350,000 target</div>
+    <div class="track"><div id="progress-fill" class="fill" style="width:24.6%"></div></div>
+    <div class="progress-meta"><strong id="progress-percent">24.6% achieved</strong><span id="to-go">KSh 264,000 to go</span></div>
+    <div class="stats">
+      <div><span>Total pledged</span><b id="pledged">KSh 205,000</b></div>
+      <div><span>Amount redeemed</span><b id="redeemed-small">KSh 86,000</b></div>
+      <div><span>Outstanding pledges</span><b id="outstanding">KSh 119,000</b></div>
+      <div><span>Unpledged target gap</span><b id="gap">KSh 145,000</b></div>
+    </div>
+    <p class="thanks">Every contribution brings us closer. We appreciate your generosity, prayers and support.</p>
+    <p id="status" class="status" aria-live="polite">Showing the latest published totals.</p>
+  </section>
+
+  <section class="panel admin-panel" id="admin-panel">
+    <h2>Administrator access</h2>
+    <p class="sub">Only authorised administrators can view and update individual records. The public page never displays contributor names or individual payments.</p>
+    <div id="signed-out">
+      <label for="email">Administrator email</label>
+      <input id="email" type="email" value="bahatiouko@gmail.com" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="Your Supabase account password">
+      <button id="login-btn">Sign in</button>
+      <p class="hint">Create the administrator account in Supabase first. Never share your password with anyone.</p>
+    </div>
+    <div id="signed-in" hidden>
+      <div class="signed-row"><span id="admin-email"></span><button class="secondary" id="logout-btn">Sign out</button></div>
+      <div class="admin-grid">
+        <form id="pledge-form">
+          <h3>Add a pledge</h3>
+          <label for="contributor">Contributor name (private)</label><input id="contributor" required maxlength="120" placeholder="Contributor name">
+          <label for="pledge-amount">Pledge amount (KSh)</label><input id="pledge-amount" type="number" min="1" step="1" required>
+          <button type="submit">Save pledge</button>
+        </form>
+        <form id="payment-form">
+          <h3>Record a payment</h3>
+          <label for="payment-pledge">Pledge</label><select id="payment-pledge" required><option value="">Choose a pledge</option></select>
+          <label for="payment-amount">Payment received (KSh)</label><input id="payment-amount" type="number" min="1" step="1" required>
+          <label for="payment-note">Reference / note (optional)</label><input id="payment-note" maxlength="160" placeholder="e.g. M-Pesa confirmation (private)">
+          <button type="submit">Record payment</button>
+        </form>
+      </div>
+      <h3>Private pledge records</h3>
+      <div class="table-wrap"><table><thead><tr><th>Contributor</th><th>Pledged</th><th>Paid</th><th>Balance</th></tr></thead><tbody id="records"><tr><td colspan="4">Loading…</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <footer>Lawrence &amp; Lucy · Wedding Fundraiser · 2026</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
